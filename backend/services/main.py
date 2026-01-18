@@ -25,6 +25,7 @@ class TodoOut(BaseModel):
     title: str
     is_done: bool
     created_at: str
+    updated_at: str
 
 class TodoCreate(BaseModel):
     title: str
@@ -52,6 +53,7 @@ def row_to_todo(row: sqlite3.Row) -> TodoOut:
         title=row["title"],
         is_done=bool(row["is_done"]),
         created_at=row["created_at"],
+        updated_at=row["updated_at"] or row["created_at"],
     )
 
 
@@ -67,11 +69,11 @@ def list_todos(is_done: Optional[bool] = None):
     try:
         if is_done is None:
             rows = conn.execute(
-                "SELECT id, title, is_done, created_at FROM todos ORDER BY id DESC"
+                "SELECT id, title, is_done, created_at, updated_at FROM todos ORDER BY id DESC"
             ).fetchall()
         else:
             rows = conn.execute(
-                "SELECT id, title, is_done, created_at FROM todos WHERE is_done = ? ORDER BY id DESC",
+                "SELECT id, title, is_done, created_at, updated_at FROM todos WHERE is_done = ? ORDER BY id DESC",
                 (1 if is_done else 0,),
             ).fetchall()
 
@@ -86,7 +88,7 @@ def get_todo(todo_id: int):
     conn = get_conn()
     try:
         row = conn.execute(
-            "SELECT id, title, is_done, created_at FROM todos WHERE id = ?",
+            "SELECT id, title, is_done, created_at, updated_at FROM todos WHERE id = ?",
             (todo_id,),
         ).fetchone()
 
@@ -112,7 +114,7 @@ def create_todo(payload: TodoCreate):
 
         todo_id = cur.lastrowid
         row = conn.execute(
-            "SELECT id, title, is_done, created_at FROM todos WHERE id = ?",
+            "SELECT id, title, is_done, created_at, updated_at FROM todos WHERE id = ?",
             (todo_id,),
         ).fetchone()
 
@@ -127,13 +129,13 @@ def update_todo( payload: TodoUpdate):
     print("payload id:", todo_id )
     try:
         conn.execute(
-            "UPDATE todos SET title = ?, is_done = ? WHERE id = ?",
+            "UPDATE todos SET title = ?, is_done = ?, updated_at = datetime('now') WHERE id = ?",
             (payload.title, 1 if payload.is_done else 0, todo_id),
         )
         conn.commit()
 
         row = conn.execute(
-            "SELECT id, title, is_done, created_at FROM todos WHERE id = ?",
+            "SELECT id, title, is_done, created_at, updated_at FROM todos WHERE id = ?",
             (todo_id,),
         ).fetchone()
 
@@ -142,5 +144,17 @@ def update_todo( payload: TodoUpdate):
             raise HTTPException(status_code=404, detail="Todo not found")
 
         return row_to_todo(row)
+    finally:
+        conn.close()
+#delete todo by id
+@app.delete("/todos/{todo_id}", status_code=204)
+def delete_todo(todo_id: int):
+    conn = get_conn()
+    try:
+        conn.execute(
+            "DELETE FROM todos WHERE id = ?",
+            (todo_id,),
+        )
+        conn.commit()
     finally:
         conn.close()

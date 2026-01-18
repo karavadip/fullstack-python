@@ -3,6 +3,7 @@ export interface TodoResponse {
   title: string;
   is_done: boolean;
   created_at: string;
+  updated_at: string;
 }
 
 export interface CreateTodoPayload {
@@ -70,5 +71,14 @@ export const todosService = {
       throw new Error(`Failed to update todo ${todoId}: ${res.statusText}`);
     }
     return res.json();
+  },
+    /** Delete an existing todo */
+    async deleteTodo(todoId: number): Promise<void> {
+    const res = await fetch(`${API_BASE_URL}/todos/${todoId}`, {
+      method: "DELETE",
+    });
+    if (!res.ok) {
+      throw new Error(`Failed to delete todo ${todoId}: ${res.statusText}`);
+    }
   }
 };
