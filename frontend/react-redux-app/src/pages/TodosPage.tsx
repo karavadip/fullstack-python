@@ -13,7 +13,7 @@ export default function TodosPage() {
   return (
     <section className="card">
       <h2 className="card__title">Todos</h2>
-      <p className="card__text">Includes an async thunk that loads sample todos.</p>
+      <p className="card__text">Manage your todos here.</p>
       <TodosPanel />
     </section>
   );

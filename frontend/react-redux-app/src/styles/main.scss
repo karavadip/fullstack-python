@@ -126,6 +126,12 @@ code {
 
   &:hover { background: #f5f5f5; }
 
+  &--primary {
+    background: #e6f0ff;
+    border-color: #a3c1ff;
+
+    &:hover { background: #d0e4ff; }
+  }
   &--secondary {
     background: #f7f7f7;
   }
