@@ -1,0 +1,188 @@
+:root {
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #fafafa;
+  color: #111;
+}
+
+code {
+  background: #f1f1f1;
+  padding: 0.1rem 0.3rem;
+  border-radius: 6px;
+}
+
+/* Layout */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app__header {
+  padding: 16px;
+  border-bottom: 1px solid #e6e6e6;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.app__title { margin: 0; font-size: 20px; }
+.app__subtitle { margin: 4px 0 0; opacity: 0.7; }
+
+.app__main {
+  max-width: 900px;
+  width: 100%;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.app__footer {
+  margin-top: auto;
+  padding: 16px;
+  border-top: 1px solid #e6e6e6;
+  background: white;
+  opacity: 0.75;
+}
+
+/* Nav */
+.nav {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nav__link {
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #e6e6e6;
+  color: #111;
+  background: #fff;
+
+  &.is-active {
+    border-color: #cfcfcf;
+    background: #f6f6f6;
+    font-weight: 600;
+  }
+}
+
+/* Reusable UI */
+.card {
+  padding: 16px;
+  border: 1px solid #e6e6e6;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+
+  &__title { margin: 0 0 8px; }
+  &__text { margin: 0 0 14px; opacity: 0.85; }
+}
+
+.panel { display: grid; gap: 12px; }
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.stack {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.input {
+  padding: 10px 12px;
+  border: 1px solid #dcdcdc;
+  border-radius: 10px;
+  outline: none;
+
+  &:focus {
+    border-color: #bdbdbd;
+  }
+
+  &--grow {
+    flex: 1;
+    min-width: 220px;
+  }
+}
+
+.button {
+  padding: 10px 12px;
+  border: 1px solid #dcdcdc;
+  background: white;
+  border-radius: 10px;
+  cursor: pointer;
+
+  &:hover { background: #f5f5f5; }
+
+  &--secondary {
+    background: #f7f7f7;
+  }
+
+  &--danger {
+    border-color: #f0b4b4;
+    background: #fff5f5;
+
+    &:hover { background: #ffecec; }
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.counterValue {
+  font-size: 24px;
+  padding: 0 6px;
+}
+
+.error {
+  margin: 0;
+  color: #b00020;
+}
+
+/* Todos list */
+.list {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #ededed;
+    border-radius: 12px;
+    background: #fff;
+  }
+}
+
+.todo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+
+  &__text {
+    &.is-done {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+  }
+}
